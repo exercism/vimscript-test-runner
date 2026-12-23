@@ -16,8 +16,8 @@ They are not captured during solution loading, only within functions being calle
 `echoerr` goes into the top-level `message` field and will result in an errored run as expected.
 The runner truncates all Vim message output to 500 characters.
 
-To be parsed correctly, task ids must be at the beginning of a Vader `Execute` label in the style of `[task:n] rest of label` where `n` is an integer.
-The task id will be subsequently removed from the test name reported to the student.
+To be parsed correctly, task IDs must be at the beginning of a Vader `Execute` label in the style of `[task:n] rest of label` where `n` is an integer.
+The task ID will be subsequently removed from the test name reported to the student.
 For example, `Execute ([task:1] adds two numbers)` produces a test "adds two numbers" tagged as task 1.
 Make sure to include whitespace between the closing `]` and the rest of the label.
 
