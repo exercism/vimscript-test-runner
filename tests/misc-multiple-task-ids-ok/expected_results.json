@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "version": 3,
+  "tests": [
+    {
+      "status": "pass",
+      "name": "first test",
+      "task_id": 1,
+      "test_code": "AssertEqual 1, Identity(1)"
+    },
+    {
+      "status": "pass",
+      "name": "second test",
+      "task_id": 1,
+      "test_code": "AssertEqual 2, Identity(2)"
+    },
+    {
+      "status": "pass",
+      "name": "third test",
+      "task_id": 2,
+      "test_code": "AssertEqual 3, Identity(3)"
+    }
+  ],
+  "message": null
+}

@@ -1,0 +1,2 @@
+Execute ([task:a] first test):
+  AssertEqual 1, Identity(1)

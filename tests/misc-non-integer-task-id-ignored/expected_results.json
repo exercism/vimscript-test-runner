@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "version": 3,
+  "tests": [
+    {
+      "status": "pass",
+      "name": "[task:a] first test",
+      "test_code": "AssertEqual 1, Identity(1)"
+    }
+  ],
+  "message": null
+}

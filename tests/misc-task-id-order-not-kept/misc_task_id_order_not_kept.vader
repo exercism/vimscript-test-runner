@@ -1,0 +1,8 @@
+Execute ([task:1] c first test):
+  AssertEqual 1, Identity(1)
+
+Execute ([task:2] a second test):
+  AssertEqual 2, Identity(2)
+
+Execute ([task:1] b third test):
+  AssertEqual 3, Identity(3)
