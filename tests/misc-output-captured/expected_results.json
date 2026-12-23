@@ -1,0 +1,20 @@
+{
+  "status": "fail",
+  "version": 3,
+  "tests": [
+    {
+      "status": "pass",
+      "name": "test passes with output",
+      "output": "echo 1\nechomsg 1echon 1",
+      "test_code": "AssertEqual 1, Identity(1)"
+    },
+    {
+      "status": "fail",
+      "name": "test fails with output",
+      "message": "2 should be equal to 3",
+      "output": "echo 2\nechomsg 2echon 2",
+      "test_code": "AssertEqual 3, Identity(2)"
+    }
+  ],
+  "message": null
+}
