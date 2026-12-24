@@ -1,5 +1,5 @@
 let s:output_limit = 500
-let s:truncation_notice = "\nOutput was truncated. Please limit to ".s:output_limit." chars"
+let s:truncation_notice = "\nOutput was truncated. Please limit to ".s:output_limit." characters."
 let s:truncated_text_length = s:output_limit - strchars(s:truncation_notice)
 let g:user_output_per_test = []
 

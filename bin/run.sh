@@ -36,7 +36,7 @@ vim -Nu NONE -i NONE -n -es -S lib/runner.vim -- \
     "${implementation_file}" "${tests_file}" "${results_file}" "${input_dir}" /opt/vader.vim
 
 if [ ! -s "${results_file}" ]; then
-    jq -n '{version: 3, status: "error", message: "The Vim test runner could not start. Please start a thread on the Exercism forums.", tests: []}' > "${results_file}"
+    jq -n '{version: 3, status: "error", message: "The Vim test runner could not start. Please start a thread at https://exercism.org/forum.", tests: []}' > "${results_file}"
 fi
 
 echo "${slug}: done"
