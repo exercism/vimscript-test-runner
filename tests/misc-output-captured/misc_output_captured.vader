@@ -1,0 +1,5 @@
+Execute (test passes with output):
+  AssertEqual 1, Identity(1)
+
+Execute (test fails with output):
+  AssertEqual 3, Identity(2)

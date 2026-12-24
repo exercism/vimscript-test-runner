@@ -11,6 +11,17 @@ To run the tests of an arbitrary exercise, do the following:
 
 Once the test runner has finished, its results will be written to `<output-dir>/results.json`.
 
+Vim messages from `echo`, `echomsg`, and `echon` during a test will appear in that test's `output` field.
+They are not captured during solution loading, only within functions being called in the solution during a test runner run.
+`echoerr` goes into the top-level `message` field and will result in an errored run as expected.
+The runner truncates all Vim message output to 500 characters.
+
+To be parsed correctly, task IDs must be at the beginning of a Vader `Execute` label in the style of `[task:n] rest of label` where `n` is an integer.
+The task ID will be subsequently removed from the test name reported to the student.
+For example, `Execute ([task:1] adds two numbers)` produces a test "adds two numbers" tagged as task 1.
+Make sure to include whitespace between the closing `]` and the rest of the label.
+
+
 ## Run the test runner on an exercise using Docker
 
 _This script is provided for testing purposes, as it mimics how test runners run in Exercism's production environment._

@@ -1,4 +1,4 @@
-" Orchestrates a Vader run and writes Exercism test-runner v2 JSON.
+" Orchestrates a Vader run and writes Exercism test-runner v3 JSON.
 set nocompatible
 
 let s:arguments = v:argv[index(v:argv, '--') + 1 :]
@@ -7,6 +7,7 @@ let s:test_file = s:arguments[1]
 let s:results_file = s:arguments[2]
 let s:input_dir = s:arguments[3]
 let s:vader_path = s:arguments[4]
+let s:runner_dir = expand('<sfile>:p:h')
 
 function! s:run() abort
   try
@@ -34,6 +35,8 @@ function! s:run() abort
       return
     endtry
 
+    runtime autoload/vader/window.vim
+    execute 'source '.fnameescape(s:runner_dir.'/autoload/vader/window.vim')
     execute 'silent Vader '.fnameescape(s:test_file)
     let report = split(get(g:, 'vader_report', ''), "\n")
     let errors_by_line = {}
@@ -44,12 +47,22 @@ function! s:run() abort
     let tests = []
     let all_errors = 1
     let failed = 0
+    let task_marker = '\v\C^\[task:(\d+)\]\s'
     for case in cases
       let test = {
-            \ 'name': s:case_name(case),
+            \ 'name': get(case.comment, 'execute', ''),
             \ 'status': 'pass',
             \ 'test_code': join(case.execute, "\n"),
             \ }
+      let task = matchlist(test.name, task_marker)
+      if !empty(task)
+        let test.name = strpart(test.name, strlen(task[0]))
+        let test.task_id = str2nr(task[1])
+      endif
+      let output = g:user_output_per_test[len(tests)]
+      if !empty(output)
+        let test.output = output
+      endif
       let vader_error = get(errors_by_line, string(case.lnum), {})
       if !empty(vader_error)
         let message = s:failure_message(vader_error, report)
@@ -67,7 +80,7 @@ function! s:run() abort
       call s:error(get(tests[0], 'message', 'All Vader test cases errored.'))
     else
       call s:write({
-            \ 'version': 2,
+            \ 'version': 3,
             \ 'status': failed ? 'fail' : 'pass',
             \ 'message': v:null,
             \ 'tests': tests,
@@ -90,21 +103,19 @@ function! s:clean_message(message) abort
 endfunction
 
 function! s:error(message) abort
+  let message = s:clean_message(a:message)
+  let length = min([strlen(message), 65535])
+  let message = strcharpart(message, 0, charidx(message, length, 1))
   call s:write({
-        \ 'version': 2,
+        \ 'version': 3,
         \ 'status': 'error',
-        \ 'message': s:clean_message(a:message),
+        \ 'message': message,
         \ 'tests': [],
         \ })
 endfunction
 
-function! s:case_name(case) abort
-  let name = get(a:case.comment, 'execute', '')
-  return empty(name) ? printf('Test at line %d', a:case.lnum) : name
-endfunction
-
 function! s:failure_message(vader_error, report) abort
-  let report_line = matchstr(get(a:vader_error, 'text', ''), '(#\zs\d\+\ze)')
+  let report_line = matchstr(get(a:vader_error, 'text', ''), '\d\+\ze)$')
   if !empty(report_line) && report_line >= 1 && report_line <= len(a:report)
     let message = a:report[report_line - 1]
     return substitute(message, '^\s*(\d\+/\d\+) \[[^]]*\] (X) ', '', '')

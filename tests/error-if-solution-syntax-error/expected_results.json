@@ -1,6 +1,6 @@
 {
   "status": "error",
-  "version": 2,
+  "version": 3,
   "tests": [],
   "message": "Vim:E492: Not an editor command: FUNCTIONNNNN @#@#!"
 }

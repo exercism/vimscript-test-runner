@@ -1,0 +1,2 @@
+Execute (reports a long error):
+  AssertEqual 1, Identity(1)
