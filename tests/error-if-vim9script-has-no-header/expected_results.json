@@ -1,6 +1,6 @@
 {
   "status": "error",
-  "version": 3,
+  "features": {"tests": ["results_per_test", "task_ids"]},
   "tests": [],
   "message": "Vim(var):E1124: \":var\" cannot be used in legacy Vim script"
 }
