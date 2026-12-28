@@ -1,4 +1,4 @@
-" Orchestrates a Vader run and writes Exercism test-runner v3 JSON.
+" Orchestrates a Vader run and writes Exercism test-runner JSON.
 set nocompatible
 
 let s:arguments = v:argv[index(v:argv, '--') + 1 :]
@@ -80,7 +80,6 @@ function! s:run() abort
       call s:error(get(tests[0], 'message', 'All Vader test cases errored.'))
     else
       call s:write({
-            \ 'version': 3,
             \ 'status': failed ? 'fail' : 'pass',
             \ 'message': v:null,
             \ 'tests': tests,
@@ -92,6 +91,7 @@ function! s:run() abort
 endfunction
 
 function! s:write(document) abort
+  let a:document.features = {'tests': ['results_per_test', 'task_ids']}
   call writefile([json_encode(a:document)], s:results_file)
 endfunction
 
@@ -107,7 +107,6 @@ function! s:error(message) abort
   let length = min([strlen(message), 65535])
   let message = strcharpart(message, 0, charidx(message, length, 1))
   call s:write({
-        \ 'version': 3,
         \ 'status': 'error',
         \ 'message': message,
         \ 'tests': [],
